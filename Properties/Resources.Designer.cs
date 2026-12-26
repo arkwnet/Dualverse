@@ -142,6 +142,15 @@ namespace Dualverse.Properties {
         }
         
         /// <summary>
+        ///   カスタム に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string ServiceCustom {
+            get {
+                return ResourceManager.GetString("ServiceCustom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   既定のサービス に類似しているローカライズされた文字列を検索します。
         /// </summary>
         internal static string ServiceLabel {
@@ -165,6 +174,24 @@ namespace Dualverse.Properties {
         internal static string ServiceRightLabel {
             get {
                 return ResourceManager.GetString("ServiceRightLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   X (旧Twitter) に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string ServiceX {
+            get {
+                return ResourceManager.GetString("ServiceX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   X Pro (旧TweetDeck) に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string ServiceXPro {
+            get {
+                return ResourceManager.GetString("ServiceXPro", resourceCulture);
             }
         }
         

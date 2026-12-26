@@ -159,4 +159,13 @@
   <data name="LanguageDescriptionLabel" xml:space="preserve">
     <value>Select the language for displaying menus and messages in Dualverse.</value>
   </data>
+  <data name="ServiceX" xml:space="preserve">
+    <value>X (formerly Twitter)</value>
+  </data>
+  <data name="ServiceXPro" xml:space="preserve">
+    <value>X Pro (formerly TweetDeck)</value>
+  </data>
+  <data name="ServiceCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
 </root>

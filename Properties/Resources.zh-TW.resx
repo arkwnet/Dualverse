@@ -159,4 +159,13 @@
   <data name="LanguageDescriptionLabel" xml:space="preserve">
     <value>Dualverse顯示選單與訊息時的語言選項。</value>
   </data>
+  <data name="ServiceX" xml:space="preserve">
+    <value>X (原Twitter)</value>
+  </data>
+  <data name="ServiceXPro" xml:space="preserve">
+    <value>X Pro (原TweetDeck)</value>
+  </data>
+  <data name="ServiceCustom" xml:space="preserve">
+    <value>自訂</value>
+  </data>
 </root>

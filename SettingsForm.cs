@@ -44,6 +44,14 @@ namespace Dualverse
 			serviceRightButton.Text = Resources.ServiceButton;
 			languageLabel.Text = Resources.LanguageLabel;
 			languageDescriptionLabel.Text = Resources.LanguageDescriptionLabel;
+			serviceList = new ServiceList();
+			for (int i = 0; i < serviceList.Count(); i++) {
+				string name = serviceList.Get(i).Name;
+				if ((string)serviceLeftCombo.Items[i] != name) {
+					serviceLeftCombo.Items[i] = name;
+					serviceRightCombo.Items[i] = name;
+				}
+			}
 			string font = languageList.Get(languageCombo.SelectedIndex).Font;
 			settingsLabel.Font = new Font(font, settingsLabel.Font.Size, FontStyle.Bold);
 			serviceLabel.Font = new Font(font, serviceLabel.Font.Size, FontStyle.Bold);
