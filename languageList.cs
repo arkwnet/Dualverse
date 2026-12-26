@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Dualverse
 {
 	internal class LanguageList
 	{
+		private const string DefaultCode = "en-US";
 		private List<Language> languageList = new List<Language>();
 
 		public LanguageList()
@@ -22,6 +24,25 @@ namespace Dualverse
 		public Language Get(int index)
 		{
 			return languageList[index];
+		}
+
+		public bool Contains(string code)
+		{
+			return languageList.Exists(language => language.Code == code);
+		}
+
+		public string FindClosestCode(CultureInfo cultureInfo)
+		{
+			for (CultureInfo current = cultureInfo; current.Name != ""; current = current.Parent) {
+				foreach (Language language in languageList) {
+					for (CultureInfo supported = new CultureInfo(language.Code); supported.Name != ""; supported = supported.Parent) {
+						if (supported.Name == current.Name) {
+							return language.Code;
+						}
+					}
+				}
+			}
+			return DefaultCode;
 		}
 	}
 }

@@ -25,27 +25,18 @@ namespace Dualverse
 
 		public MainForm()
 		{
-			bool isResetSettings = true;
 			if (File.Exists(fileName)) {
 				System.Xml.Serialization.XmlSerializer serializer = new System.Xml.Serialization.XmlSerializer(typeof(Settings));
 				StreamReader streamReader = new StreamReader(fileName, new System.Text.UTF8Encoding(false));
 				settings = (Settings)serializer.Deserialize(streamReader);
 				streamReader.Close();
-				if (settings.Language != "") {
-					isResetSettings = false;
-				}
 			}
-			if (isResetSettings == true) {
-				settings.LeftUri = "https://twitter.com/";
-				settings.RightUri = "https://misskey.io/";
-				settings.Language = "en-US";
-				CultureInfo cultureInfo = CultureInfo.CurrentCulture;
-				for (int i = 0; i < languageList.Count(); i++) {
-					if (languageList.Get(i).Code == cultureInfo.Name) {
-						settings.Language = cultureInfo.Name;
-						break;
-					}
+			if (languageList.Contains(settings.Language) == false) {
+				if (settings.Language == "" && settings.LeftUri == "" && settings.RightUri == "") {
+					settings.LeftUri = "https://twitter.com/";
+					settings.RightUri = "https://misskey.io/";
 				}
+				settings.Language = languageList.FindClosestCode(CultureInfo.CurrentUICulture);
 				settings.Save(fileName);
 			}
 			Thread.CurrentThread.CurrentUICulture = new CultureInfo(settings.Language);
