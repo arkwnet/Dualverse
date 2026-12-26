@@ -30,10 +30,28 @@ namespace Dualverse
 				StreamReader streamReader = new StreamReader(fileName, new System.Text.UTF8Encoding(false));
 				settings = (Settings)serializer.Deserialize(streamReader);
 				streamReader.Close();
+				bool isSave = false;
+				if (settings.LeftUri == "https://twitter.com/") {
+					settings.LeftUri = "https://x.com/";
+					isSave = true;
+				} else if (settings.LeftUri == "https://pro.twitter.com/") {
+					settings.LeftUri = "https://pro.x.com/";
+					isSave = true;
+				}
+				if (settings.RightUri == "https://twitter.com/") {
+					settings.RightUri = "https://x.com/";
+					isSave = true;
+				} else if (settings.RightUri == "https://pro.twitter.com/") {
+					settings.RightUri = "https://pro.x.com/";
+					isSave = true;
+				}
+				if (isSave) {
+					settings.Save(fileName);
+				}
 			}
 			if (languageList.Contains(settings.Language) == false) {
 				if (settings.Language == "" && settings.LeftUri == "" && settings.RightUri == "") {
-					settings.LeftUri = "https://twitter.com/";
+					settings.LeftUri = "https://x.com/";
 					settings.RightUri = "https://misskey.io/";
 				}
 				settings.Language = languageList.FindClosestCode(CultureInfo.CurrentUICulture);

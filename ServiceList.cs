@@ -8,8 +8,8 @@ namespace Dualverse
 		private List<Service> serviceList = new List<Service>();
 
 		public ServiceList() {
-			serviceList.Add(new Service(Resources.ServiceX, "https://twitter.com/"));
-			serviceList.Add(new Service(Resources.ServiceXPro, "https://pro.twitter.com/"));
+			serviceList.Add(new Service(Resources.ServiceX, "https://x.com/"));
+			serviceList.Add(new Service(Resources.ServiceXPro, "https://pro.x.com/"));
 			serviceList.Add(new Service("Bluesky", "https://bsky.app/"));
 			serviceList.Add(new Service("Threads", "https://threads.net/"));
 			serviceList.Add(new Service("Misskey.io", "https://misskey.io/"));
